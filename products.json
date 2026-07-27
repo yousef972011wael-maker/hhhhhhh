@@ -1,0 +1,136 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "قرفة سيلانية",
+      "titleEn": "Ceylon Cinnamon",
+      "description": "قرفة سيلانية أصلية بنكهة عميقة ورائحة تانية. من أفضل أنواع القرفة اللي بتتستخدم في الطبخ والمشروبات السخنة.",
+      "benefits": ["بتقلل السكر في الدم", "مضادة للالتهابات", "بتحسن الهضم", "غنية بمضادات الأكسدة"],
+      "image": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?w=400",
+      "pricePerKg": 280,
+      "category": "بهارات",
+      "inStock": true
+    },
+    {
+      "id": 2,
+      "title": "كمون مطحون",
+      "titleEn": "Ground Cumin",
+      "description": "كمون مطحون طازج بنكهة قوية ومميزة. أساسي في المطبخ المصري والعبري.",
+      "benefits": ["مفيد للهضم", "بيقوي المناعة", "مصدر كويس للحديد", "بيساعد على التنحيف"],
+      "image": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400",
+      "pricePerKg": 120,
+      "category": "بهارات",
+      "inStock": true
+    },
+    {
+      "id": 3,
+      "title": "زعتر بلدي",
+      "titleEn": "Thyme",
+      "description": "زعتر بلدي أصلي من الحقول المصرية. رائحته فواحة وطعمه لا يُقاوم.",
+      "benefits": ["مضاد للبكتيريا", "مفيد للتنفس", "بيقوي العظام", "مضاد للفطريات"],
+      "image": "https://images.unsplash.com/photo-1515686851038-77ca180e4b0e?w=400",
+      "pricePerKg": 150,
+      "category": "أعشاب",
+      "inStock": true
+    },
+    {
+      "id": 4,
+      "title": "كركم نباتي",
+      "titleEn": "Turmeric",
+      "description": "كركم نباتي نقي بلونه الذهبي الجميل وفوائده الصحية المتعددة.",
+      "benefits": ["مضاد للالتهابات", "مفيد للكبد", "بيحسن المزاج", "مضاد للأكسدة"],
+      "image": "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?w=400",
+      "pricePerKg": 200,
+      "category": "بهارات",
+      "inStock": true
+    },
+    {
+      "id": 5,
+      "title": "نعناع مجفف",
+      "titleEn": "Dried Mint",
+      "description": "نعناع مجفف طبيعياً بنكهة منعشة. مثالي للشاي والأطباق المختلفة.",
+      "benefits": ["بيهدي المعدة", "بيحسن التنفس", "مفيد للصداع", "بيخفف الغثيان"],
+      "image": "https://images.unsplash.com/photo-1628557044792-f8d0e4944795?w=400",
+      "pricePerKg": 100,
+      "category": "أعشاب",
+      "inStock": true
+    },
+    {
+      "id": 6,
+      "title": "هيل أخضر",
+      "titleEn": "Green Cardamom",
+      "description": "هيل أخضر فاخر بنكهة عطرية مميزة. أساسى في المشروبات والحلويات Oriental.",
+      "benefits": ["بيحسن الهضم", "مضاد للإسهال", "بيزيل الرائحة الكريهة", "مفيد للأسنان"],
+      "image": "https://images.unsplash.com/photo-1599909036321-c55e09aa4c0d?w=400",
+      "pricePerKg": 600,
+      "category": "بهارات",
+      "inStock": true
+    },
+    {
+      "id": 7,
+      "title": "يانسون مطحون",
+      "titleEn": "Ground Fennel",
+      "description": "يانسون مطحون بنكهة حلوة خفيفة. ممتاز للشاي والمعدة.",
+      "benefits": ["مفيد للمعدة", "بيزيل الانتفاخ", "مفيد للتنفس", "بيحسن الإرضاع"],
+      "image": "https://images.unsplash.com/photo-1583265627959-fb7042f60a58?w=400",
+      "pricePerKg": 90,
+      "category": "بهارات",
+      "inStock": true
+    },
+    {
+      "id": 8,
+      "title": "ريحان طازج",
+      "titleEn": "Fresh Basil",
+      "description": "ريحان طازج بورق أخضر غامق ورائحة عطرية فواحة.",
+      "benefits": ["مضاد للبكتيريا", "بيحسن المزاج", "مفيد للجلد", "مضاد للأكسدة"],
+      "image": "https://images.unsplash.com/photo-1600698535002-dbe3e205750e?w=400",
+      "pricePerKg": 80,
+      "category": "أعشاب طازجة",
+      "inStock": true
+    },
+    {
+      "id": 9,
+      "title": "فلفل أسود مطحون",
+      "titleEn": "Ground Black Pepper",
+      "description": "فلفل أسود مطحون ناعم بتذوقته القوية والحرارية. أساسى في كل المطبخ.",
+      "benefits": ["بيحسن الهضم", "مفيد للتنحيف", "مضاد للاكتئاب", "بيزيل التقلصات"],
+      "image": "https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?w=400",
+      "pricePerKg": 180,
+      "category": "بهارات",
+      "inStock": true
+    },
+    {
+      "id": 10,
+      "title": "بابونج",
+      "titleEn": "Chamomile",
+      "description": "بابونج مجفف طبيعي لعمل أشهى الشاي المهدئ والنوم الهنيء.",
+      "benefits": ["بيهدي الأعصاب", "بيحسن النوم", "مفيد للبشرة", "مضاد للالتهابات"],
+      "image": "https://images.unsplash.com/photo-1563911892437-1feda0179e1b?w=400",
+      "pricePerKg": 250,
+      "category": "أعشاب",
+      "inStock": true
+    },
+    {
+      "id": 11,
+      "title": "قرنفل",
+      "titleEn": "Cloves",
+      "description": "قرنفل كامل بنكهة قوية وعطرة. مفيد للأسنان والمعدة.",
+      "benefits": ["مفيد للأسنان", "مضاد للبكتيريا", "بيحسن الهضم", "مفيد للجهاز المناعي"],
+      "image": "https://images.unsplash.com/photo-1599909036321-c55e09aa4c0d?w=400",
+      "pricePerKg": 450,
+      "category": "بهارات",
+      "inStock": true
+    },
+    {
+      "id": 12,
+      "title": "شمر",
+      "titleEn": "Fennel Seeds",
+      "description": "بذور شمر كاملة بنكهة حلوة عطرة. ممتازة للمعده والتنفس.",
+      "benefits": ["بيزيل الانتفاخ", "مفيد للتنفس", "بيحسن الرضاعة", "مضاد للتشنجات"],
+      "image": "https://images.unsplash.com/photo-1583265627959-fb7042f60a58?w=400",
+      "pricePerKg": 110,
+      "category": "بهارات",
+      "inStock": true
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عطارة الشهداء | أجود أنواع البهارات والأعشاب في مصر</title>
+  <meta name="description" content="عطارة الشهداء - أكبر محل عطارات في مصر. أجود أنواع البهارات والأعشاب الطبيعية بأسعار منافسة مع توصيل لكل أنحاء مصر.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿🫒</text></svg>">
+</head>
+<body>
+
+  <!-- Welcome Modal -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-modal">
+      <button class="welcome-close" onclick="closeWelcomeModal()">✕</button>
+      <div class="welcome-icon">🌿</div>
+      <h2 id="welcomeTitle">أهلاً بيك في عطارة الشهداء!</h2>
+      <p id="welcomeMessage">أهلاً وسهلاً بيك في محل عطارة الشهداء - أكبر محل عطارات في مصر. اكتشف أجود أنواع البهارات والأعشاب الطبيعية بأسعار منافسة.</p>
+      <div class="discount-badge" id="welcomeDiscount">خصم 10% - كود: AHLAN10</div>
+      <button class="btn btn-solid btn-lg" onclick="closeWelcomeModal()" style="width:100%;justify-content:center">ابدأ التسوق الآن</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="container">
+        <span>📞 للاستفسار: 01551096854</span>
+        <span>🚚 توصيل لكل أنحاء مصر</span>
+      </div>
+    </div>
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">🍃🫒</div>
+          <span>عطارة الشهداء</span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html" class="active">الرئيسية</a>
+          <a href="#products">المنتجات</a>
+          <a href="#features">مميزاتنا</a>
+          <a href="cart.html">السلة</a>
+
+        </div>
+        <button class="cart-btn" onclick="openCartSidebar()">
+          🛒 السلة
+          <span class="cart-badge" style="display:none">0</span>
+        </button>
+        <button class="mobile-menu-btn" onclick="">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav-overlay"></div>
+  <div class="mobile-nav">
+    <button class="close-btn">✕</button>
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="#products">📦 المنتجات</a>
+    <a href="#features">⭐ مميزاتنا</a>
+    <a href="cart.html">🛒 السلة</a>
+  </div>
+
+  <!-- Banner -->
+  <div class="banner">
+    <span class="banner-text" id="bannerText">توصيل مجاني للطلبات فوق 500 ج.م | خصم 10% على أول طلب</span>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-particles">
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <h1>أجود أنواع <span>البهارات</span> والأعشاب الطبيعية</h1>
+        <p>اكتشف عالم العطارة مع أجود المنتجات الطبيعية المختارة بعناية من أفضل الحقول في مصر. أسعار منافسة وجودة لا تُضاهى.</p>
+        <div class="hero-buttons">
+          <a href="#products" class="btn btn-primary btn-lg">تسوق الآن</a>
+          <a href="#features" class="btn btn-secondary btn-lg">اكتشف المميزات</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=500" alt="بهارات طبيعية" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect fill=%22%23E3F2FD%22 width=%22400%22 height=%22400%22/><text x=%22200%22 y=%22220%22 text-anchor=%22middle%22 font-size=%2280%22>🌿</text></svg>'">
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>ليه تختار عطارة الشهداء؟</h2>
+        <p>بنوفرلك أجود المنتجات بأفضل الأسعار مع خدمة عملاء متميزة</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card animate-on-scroll stagger-1">
+          <div class="feature-icon">🌿</div>
+          <h3>100% طبيعي</h3>
+          <p>جميع منتجاتنا طبيعية 100% بدون أي مواد حافظة أو إضافات صناعية</p>
+        </div>
+        <div class="feature-card animate-on-scroll stagger-2">
+          <div class="feature-icon">🚚</div>
+          <h3>توصيل سريع</h3>
+          <p>توصيل لكل أنحاء مصر خلال 24-48 ساعة مع إمكانية الدفع عند الاستلام</p>
+        </div>
+        <div class="feature-card animate-on-scroll stagger-3">
+          <div class="feature-icon">💰</div>
+          <h3>أسعار منافسة</h3>
+          <p>أسعارنا من أحسن الأسعار في السوق مع خصومات على الطلبات الكبيرة</p>
+        </div>
+        <div class="feature-card animate-on-scroll stagger-4">
+          <div class="feature-icon">⭐</div>
+          <h3>جودة مضمونة</h3>
+          <p>بنختار أجود أنواع البهارات والأعشاب من أفضل المزروعات في مصر</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-title">
+        <h2>منتجاتنا</h2>
+        <p>اختر من بين أجود أنواع البهارات والأعشاب الطبيعية</p>
+      </div>
+      <div class="products-layout">
+        <aside class="category-sidebar" id="categorySidebar">
+          <h3 class="sidebar-title">🏷️ التصنيفات</h3>
+          <ul class="sidebar-list" id="sidebarCategories"></ul>
+        </aside>
+        <div class="products-main">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="ابحث عن منتج...">
+            <span class="search-icon">🔍</span>
+          </div>
+          <div id="categoriesBar" class="categories-bar"></div>
+          <div class="products-grid" id="productsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <h3>🌿 عطارة الشهداء</h3>
+          <p>أكبر محل عطارات في مصر. بنوفر أجود أنواع البهارات والأعشاب الطبيعية بأسعار منافسة مع توصيل لكل أنحاء مصر.</p>
+        </div>
+        <div class="footer-links">
+          <h4>روابط سريعة</h4>
+          <a href="index.html">الرئيسية</a>
+          <a href="#products">المنتجات</a>
+          <a href="#features">مميزاتنا</a>
+          <a href="cart.html">سلة الشراء</a>
+        </div>
+        <div class="footer-links">
+          <h4>خدمة العملاء</h4>
+          <a href="#">الأسئلة الشائعة</a>
+          <a href="#">سياسة الإرجاع</a>
+          <a href="#">الشحن والتوصيل</a>
+          <a href="#">طرق الدفع</a>
+        </div>
+        <div class="footer-links">
+          <h4>تواصل معنا</h4>
+          <a href="#">📞 01551096854</a>
+          <a href="#">📧 yousefwael@gmail.com</a>
+          <a href="#">📍 القاهرة، مصر</a>
+          <a href="#">⏰ 9 ص - 10 م يومياً</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 عطارة الشهداء. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" onclick="closeCartSidebar()"></div>
+  <div class="cart-sidebar">
+    <div class="cart-header">
+      <h3>🛒 سلة الشراء</h3>
+      <button class="cart-close" onclick="closeCartSidebar()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>المجموع الكلي</span>
+        <span id="cartSubtotal">0 ج.م</span>
+      </div>
+      <div class="cart-deposit">
+        <span>📌 عربون 20% (إلزامي)</span>
+        <span id="cartDeposit">0 ج.م</span>
+      </div>
+      <div class="cart-remaining">
+        <span>المبلغ المتبقي عند التوصيل</span>
+        <span id="cartRemaining">0 ج.م</span>
+      </div>
+      <a href="checkout.html" class="btn btn-solid btn-lg">إتمام الطلب</a>
+      <a href="cart.html" class="btn btn-outline btn-sm" style="margin-top:10px;justify-content:center;width:100%">عرض السلة كاملة</a>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initCategoryFilter();
+      initSearch();
+      renderProductCards(ProductManager.getAll());
+      initScrollAnimations();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | عطارة الشهداء</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>🌿🫒</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="container">
+        <span>📞 للاستفسار: 01551096854</span>
+        <span>⚙️ لوحة التحكم - العطارة</span>
+      </div>
+    </div>
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">🍃🫒</div>
+          <span>عطارة الشهداء</span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html">الرئيسية</a>
+          <a href="admin.html" class="active">لوحة التحكم</a>
+        </div>
+        <button class="mobile-menu-btn">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-nav-overlay"></div>
+  <div class="mobile-nav">
+    <button class="close-btn">✕</button>
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="admin.html">⚙️ لوحة التحكم</a>
+  </div>
+
+  <!-- Admin Login -->
+  <div class="admin-page page-content">
+    <div class="container">
+      <div class="admin-login" id="adminLogin">
+        <div class="icon">🔐</div>
+        <h2>لوحة التحكم</h2>
+        <p>أدخل كلمة المرور للدخول</p>
+        <div class="form-group">
+          <input type="password" id="adminPassword" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')loginAdmin()">
+        </div>
+        <button class="btn btn-solid btn-lg" onclick="loginAdmin()" style="width:100%;justify-content:center">تسجيل الدخول</button>
+        <p style="margin-top:15px;font-size:0.8rem;color:var(--gray-400)">الكلمة الافتراضية: admin123</p>
+      </div>
+
+      <!-- Dashboard -->
+      <div class="admin-dashboard" id="adminDashboard">
+        <div class="admin-header">
+          <div>
+            <h1>⚙️ لوحة التحكم</h1>
+            <p style="opacity:0.8;font-size:0.9rem">مرحباً بك في لوحة إدارة عطارة الشهداء</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="logoutAdmin()">تسجيل الخروج</button>
+        </div>
+
+        <div class="admin-stats" id="adminStats"></div>
+
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="showAdminTab('products', this)">📦 المنتجات</button>
+          <button class="admin-tab" onclick="showAdminTab('orders', this)">📋 الطلبات</button>
+          <button class="admin-tab" onclick="showAdminTab('settings', this)">⚙️ الإعدادات</button>
+        </div>
+
+        <!-- Products Panel -->
+        <div class="admin-panel active" id="panel-products">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+            <h3 style="font-size:1.1rem;font-weight:700">إدارة المنتجات</h3>
+            <button class="btn btn-solid btn-sm" onclick="openProductModal()">+ إضافة منتج جديد</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="admin-table" id="productsTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>الصورة</th>
+                  <th>الاسم</th>
+                  <th>الفئة</th>
+                  <th>السعر/كيلو</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Orders Panel -->
+        <div class="admin-panel" id="panel-orders">
+          <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:20px">إدارة الطلبات</h3>
+          <div style="overflow-x:auto">
+            <table class="admin-table" id="ordersTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>العميل</th>
+                  <th>الهاتف</th>
+                  <th>العنوان</th>
+                  <th>المجموع</th>
+                  <th>العربون</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div class="admin-panel" id="panel-settings">
+          <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:20px">إعدادات الموقع</h3>
+          <div style="max-width:600px">
+            <div class="form-group">
+              <label>نص البانر الرئيسي</label>
+              <input type="text" id="settingBanner" placeholder="نص البانر">
+            </div>
+            <div class="form-group">
+              <label>عنوان رسالة الترحيب</label>
+              <input type="text" id="settingWelcomeTitle" placeholder="عنوان الترحيب">
+            </div>
+            <div class="form-group">
+              <label>رسالة الترحيب</label>
+              <textarea id="settingWelcomeMsg" rows="3" placeholder="رسالة الترحيب"></textarea>
+            </div>
+            <div class="form-group">
+              <label>كود الخصم</label>
+              <input type="text" id="settingDiscountCode" placeholder="كود الخصم">
+            </div>
+            <div class="form-group">
+              <label>نسبة الخصم (%)</label>
+              <input type="number" id="settingDiscountPercent" min="0" max="100" placeholder="نسبة الخصم">
+            </div>
+            <button class="btn btn-solid" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal">
+      <h2 id="modalTitle">➕ إضافة منتج جديد</h2>
+      <input type="hidden" id="editProductId">
+      <div class="form-group">
+        <label>اسم المنتج (عربي) *</label>
+        <input type="text" id="pTitle" placeholder="مثال: قرفة سيلانية">
+      </div>
+      <div class="form-group">
+        <label>اسم المنتج (إنجليزي)</label>
+        <input type="text" id="pTitleEn" placeholder="مثال: Ceylon Cinnamon">
+      </div>
+      <div class="form-group">
+        <label>الوصف *</label>
+        <textarea id="pDesc" rows="3" placeholder="وصف المنتج"></textarea>
+      </div>
+      <div class="form-group">
+        <label>الفوايد (مفصولة بفاصلة) *</label>
+        <textarea id="pBenefits" rows="2" placeholder="مفيد للهضم, مضاد للالتهابات, غني بمضادات الأكسدة"></textarea>
+      </div>
+      <div class="form-group">
+        <label>رابط الصورة (أو رابط صورة من الإنترنت)</label>
+        <input type="text" id="pImage" placeholder="https://example.com/image.jpg">
+      </div>
+      <div class="form-group">
+        <label>السعر لكل كيلو (ج.م) *</label>
+        <input type="number" id="pPrice" min="1" placeholder="مثال: 200">
+      </div>
+      <div class="form-group">
+        <label>الفئة *</label>
+        <select id="pCategory">
+          <option value="بهارات">بهارات</option>
+          <option value="أعشاب">أعشاب</option>
+          <option value="أعشاب طازجة">أعشاب طازجة</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>متوفر</label>
+        <select id="pStock">
+          <option value="true">متوفر</option>
+          <option value="false">غير متوفر</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-solid" onclick="saveProduct()">💾 حفظ</button>
+        <button class="btn btn-outline" onclick="closeProductModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal">
+      <h2>📋 تفاصيل الطلب</h2>
+      <div id="orderDetailContent"></div>
+      <div class="modal-actions" style="margin-top:20px">
+        <button class="btn btn-outline" onclick="document.getElementById('orderModal').classList.remove('open')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script>
+    const ADMIN_PASS_KEY = 'atarah_admin_pass';
+    const DEFAULT_PASS = 'admin123';
+
+    function loginAdmin() {
+      const pass = document.getElementById('adminPassword').value;
+      const stored = localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_PASS;
+
+      if (pass === stored) {
+        document.getElementById('adminLogin').style.display = 'none';
+        document.getElementById('adminDashboard').style.display = 'block';
+        renderDashboard();
+        showToast('مرحباً بك في لوحة التحكم', 'success');
+      } else {
+        showToast('كلمة المرور غير صحيحة', 'error');
+        document.getElementById('adminPassword').style.animation = 'shake 0.4s ease';
+        setTimeout(() => document.getElementById('adminPassword').style.animation = '', 400);
+      }
+    }
+
+    function logoutAdmin() {
+      document.getElementById('adminLogin').style.display = 'block';
+      document.getElementById('adminDashboard').style.display = 'none';
+      document.getElementById('adminPassword').value = '';
+      showToast('تم تسجيل الخروج', 'info');
+    }
+
+    function renderDashboard() {
+      renderStats();
+      renderProductsTable();
+      renderOrdersTable();
+      loadSettings();
+    }
+
+    function renderStats() {
+      const products = ProductManager.getAll();
+      const orders = OrderManager.getAll();
+      const totalRevenue = orders.reduce((s, o) => s + (o.subtotal || 0), 0);
+      const pendingOrders = orders.filter(o => o.status === 'جديد').length;
+
+      document.getElementById('adminStats').innerHTML = `
+        <div class="stat-card animate-on-scroll stagger-1">
+          <div class="stat-icon">📦</div>
+          <div class="stat-value">${products.length}</div>
+          <div class="stat-label">إجمالي المنتجات</div>
+        </div>
+        <div class="stat-card animate-on-scroll stagger-2">
+          <div class="stat-icon">📋</div>
+          <div class="stat-value">${orders.length}</div>
+          <div class="stat-label">إجمالي الطلبات</div>
+        </div>
+        <div class="stat-card animate-on-scroll stagger-3">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-value">${pendingOrders}</div>
+          <div class="stat-label">طلبات جديدة</div>
+        </div>
+        <div class="stat-card animate-on-scroll stagger-4">
+          <div class="stat-icon">💰</div>
+          <div class="stat-value">${ProductManager.formatPrice(totalRevenue)}</div>
+          <div class="stat-label">إجمالي الإيرادات (ج.م)</div>
+        </div>
+      `;
+      initScrollAnimations();
+    }
+
+    function renderProductsTable() {
+      const products = ProductManager.getAll();
+      document.getElementById('productsTableBody').innerHTML = products.map(p => `
+        <tr>
+          <td>${p.id}</td>
+          <td><img src="${p.image}" style="width:45px;height:45px;border-radius:8px;object-fit:cover" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 45 45%22><rect fill=%22%23E3F2FD%22 width=%2245%22 height=%2245%22/><text x=%2222%22 y=%2228%22 text-anchor=%22middle%22 font-size=%2216%22>🌿</text></svg>'"></td>
+          <td><strong>${p.title}</strong><br><small style="color:var(--gray-400)">${p.titleEn}</small></td>
+          <td>${p.category}</td>
+          <td>${ProductManager.formatPrice(p.pricePerKg)} ج.م</td>
+          <td>${p.inStock ? '<span style="color:var(--success);font-weight:700">متوفر</span>' : '<span style="color:var(--danger);font-weight:700">غير متوفر</span>'}</td>
+          <td>
+            <div class="actions">
+              <button class="edit-btn" onclick="editProduct(${p.id})">تعديل</button>
+              <button class="delete-btn" onclick="deleteProduct(${p.id}, '${p.title}')">حذف</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderOrdersTable() {
+      const orders = OrderManager.getAll().reverse();
+      const tbody = document.getElementById('ordersTableBody');
+
+      if (orders.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--gray-400)">لا توجد طلبات بعد</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = orders.map(o => `
+        <tr>
+          <td>#${o.id}</td>
+          <td>${o.customer.name}</td>
+          <td>${o.customer.phone}</td>
+          <td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o.customer.address}</td>
+          <td>${ProductManager.formatPrice(o.subtotal)} ج.م</td>
+          <td><strong style="color:var(--warning)">${ProductManager.formatPrice(o.deposit)} ج.م</strong></td>
+          <td>
+            <select onchange="updateOrderStatus(${o.id}, this.value)" style="padding:4px 8px;border-radius:6px;border:1px solid var(--gray-200);font-size:0.8rem;font-weight:600">
+              <option ${o.status === 'جديد' ? 'selected' : ''}>جديد</option>
+              <option ${o.status === 'قيد التنفيذ' ? 'selected' : ''}>قيد التنفيذ</option>
+              <option ${o.status === 'تم الشحن' ? 'selected' : ''}>تم الشحن</option>
+              <option ${o.status === 'تم التوصيل' ? 'selected' : ''}>تم التوصيل</option>
+              <option ${o.status === 'ملغي' ? 'selected' : ''}>ملغي</option>
+            </select>
+          </td>
+          <td>
+            <div class="actions">
+              <button class="edit-btn" onclick="viewOrder(${o.id})">تفاصيل</button>
+              <button class="delete-btn" onclick="deleteOrder(${o.id})">حذف</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function showAdminTab(tab, btn) {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`panel-${tab}`).classList.add('active');
+    }
+
+    function openProductModal(id = null) {
+      const modal = document.getElementById('productModal');
+      if (id) {
+        const p = ProductManager.getById(id);
+        document.getElementById('modalTitle').textContent = '✏️ تعديل المنتج';
+        document.getElementById('editProductId').value = id;
+        document.getElementById('pTitle').value = p.title;
+        document.getElementById('pTitleEn').value = p.titleEn;
+        document.getElementById('pDesc').value = p.description;
+        document.getElementById('pBenefits').value = p.benefits.join(', ');
+        document.getElementById('pImage').value = p.image;
+        document.getElementById('pPrice').value = p.pricePerKg;
+        document.getElementById('pCategory').value = p.category;
+        document.getElementById('pStock').value = p.inStock.toString();
+      } else {
+        document.getElementById('modalTitle').textContent = '➕ إضافة منتج جديد';
+        document.getElementById('editProductId').value = '';
+        document.getElementById('pTitle').value = '';
+        document.getElementById('pTitleEn').value = '';
+        document.getElementById('pDesc').value = '';
+        document.getElementById('pBenefits').value = '';
+        document.getElementById('pImage').value = '';
+        document.getElementById('pPrice').value = '';
+        document.getElementById('pCategory').value = 'بهارات';
+        document.getElementById('pStock').value = 'true';
+      }
+      modal.classList.add('open');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.remove('open');
+    }
+
+    function saveProduct() {
+      const id = document.getElementById('editProductId').value;
+      const title = document.getElementById('pTitle').value.trim();
+      const titleEn = document.getElementById('pTitleEn').value.trim();
+      const desc = document.getElementById('pDesc').value.trim();
+      const benefits = document.getElementById('pBenefits').value.split(',').map(b => b.trim()).filter(Boolean);
+      const image = document.getElementById('pImage').value.trim();
+      const price = parseFloat(document.getElementById('pPrice').value);
+      const category = document.getElementById('pCategory').value;
+      const inStock = document.getElementById('pStock').value === 'true';
+
+      if (!title || !desc || !price) {
+        showToast('من فضلك أكمل جميع الحقول المطلوبة', 'error');
+        return;
+      }
+
+      const data = {
+        title, titleEn: titleEn || title, description: desc, benefits,
+        image: image || 'https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=400',
+        pricePerKg: price, category, inStock
+      };
+
+      if (id) {
+        ProductManager.update(id, data);
+        showToast('تم تعديل المنتج بنجاح', 'success');
+      } else {
+        ProductManager.add(data);
+        showToast('تم إضافة المنتج بنجاح', 'success');
+      }
+
+      closeProductModal();
+      renderProductsTable();
+      renderStats();
+    }
+
+    function editProduct(id) {
+      openProductModal(id);
+    }
+
+    function deleteProduct(id, name) {
+      if (confirm(`هل أنت متأكد من حذف "${name}"؟`)) {
+        ProductManager.delete(id);
+        renderProductsTable();
+        renderStats();
+        showToast('تم حذف المنتج', 'info');
+      }
+    }
+
+    function viewOrder(id) {
+      const orders = OrderManager.getAll();
+      const order = orders.find(o => o.id === parseInt(id));
+      if (!order) return;
+
+      const content = document.getElementById('orderDetailContent');
+      content.innerHTML = `
+        <div style="margin-bottom:15px">
+          <strong>العميل:</strong> ${order.customer.name}<br>
+          <strong>الهاتف:</strong> ${order.customer.phone}${order.customer.phone2 ? ' / ' + order.customer.phone2 : ''}<br>
+          <strong>العنوان:</strong> ${order.customer.address}<br>
+          ${order.customer.notes ? `<strong>ملاحظات:</strong> ${order.customer.notes}<br>` : ''}
+          <strong>طريقة الدفع:</strong> ${order.paymentMethod}<br>
+          <strong>التاريخ:</strong> ${order.date}<br>
+          <strong>الحالة:</strong> ${order.status}
+        </div>
+        <h4 style="margin-bottom:10px">المنتجات:</h4>
+        <table class="admin-table" style="margin-bottom:15px">
+          <thead><tr><th>المنتج</th><th>الوزن</th><th>الكمية</th><th>المجموع</th></tr></thead>
+          <tbody>
+            ${order.items.map(i => `
+              <tr>
+                <td>${i.title}</td>
+                <td>${i.weight >= 1000 ? (i.weight/1000) + ' كيلو' : i.weight + ' جرام'}</td>
+                <td>${i.quantity}</td>
+                <td>${ProductManager.formatPrice(i.totalPrice)} ج.م</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <div style="background:var(--warning-light);padding:12px;border-radius:8px;font-size:0.9rem">
+          <strong>المجموع:</strong> ${ProductManager.formatPrice(order.subtotal)} ج.م |
+          <strong>العربون (20%):</strong> ${ProductManager.formatPrice(order.deposit)} ج.م |
+          <strong>المتبقي:</strong> ${ProductManager.formatPrice(order.remaining)} ج.م
+        </div>
+      `;
+
+      document.getElementById('orderModal').classList.add('open');
+    }
+
+    function updateOrderStatus(id, status) {
+      OrderManager.updateStatus(id, status);
+      showToast('تم تحديث حالة الطلب', 'success');
+    }
+
+    function deleteOrder(id) {
+      if (confirm('هل أنت متأكد من حذف هذا الطلب؟')) {
+        OrderManager.delete(id);
+        renderOrdersTable();
+        renderStats();
+        showToast('تم حذف الطلب', 'info');
+      }
+    }
+
+    function loadSettings() {
+      const s = ProductManager.getSettings();
+      document.getElementById('settingBanner').value = s.bannerText;
+      document.getElementById('settingWelcomeTitle').value = s.welcomeTitle;
+      document.getElementById('settingWelcomeMsg').value = s.welcomeMessage;
+      document.getElementById('settingDiscountCode').value = s.discountCode;
+      document.getElementById('settingDiscountPercent').value = s.discountPercent;
+    }
+
+    function saveSettings() {
+      ProductManager.updateSettings({
+        bannerText: document.getElementById('settingBanner').value,
+        welcomeTitle: document.getElementById('settingWelcomeTitle').value,
+        welcomeMessage: document.getElementById('settingWelcomeMsg').value,
+        discountCode: document.getElementById('settingDiscountCode').value,
+        discountPercent: parseInt(document.getElementById('settingDiscountPercent').value) || 0
+      });
+      showToast('تم حفظ الإعدادات بنجاح', 'success');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initMobileNav();
+    });
+  </script>
+</body>
+</html>

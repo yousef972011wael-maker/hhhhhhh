@@ -1,0 +1,427 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إتمام الطلب | عطارة الشهداء</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>🍃🫒</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="container">
+        <span>📞 للاستفسار: 01551096854</span>
+        <span>🚚 توصيل لكل أنحاء مصر</span>
+      </div>
+    </div>
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">🍃🫒</div>
+          <span>عطارة الشهداء</span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html">الرئيسية</a>
+          <a href="index.html#products">المنتجات</a>
+          <a href="cart.html">السلة</a>
+        </div>
+        <button class="cart-btn" onclick="openCartSidebar()">
+          🛒 السلة
+          <span class="cart-badge" style="display:none">0</span>
+        </button>
+        <button class="mobile-menu-btn">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-nav-overlay"></div>
+  <div class="mobile-nav">
+    <button class="close-btn">✕</button>
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="index.html#products">📦 المنتجات</a>
+    <a href="cart.html">🛒 السلة</a>
+  </div>
+
+  <!-- Checkout Page -->
+  <section class="checkout-page page-content">
+    <div class="container">
+      <div class="section-title">
+        <h2>📦 إتمام الطلب</h2>
+      </div>
+
+      <div id="checkoutContent">
+        <div class="loading-spinner"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 عطارة الشهداء. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" onclick="closeCartSidebar()"></div>
+  <div class="cart-sidebar">
+    <div class="cart-header">
+      <h3>🛒 سلة الشراء</h3>
+      <button class="cart-close" onclick="closeCartSidebar()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>المجموع الكلي</span>
+        <span id="cartSubtotal">0 ج.م</span>
+      </div>
+      <div class="cart-deposit">
+        <span>📌 عربون 20% (إلزامي)</span>
+        <span id="cartDeposit">0 ج.م</span>
+      </div>
+      <div class="cart-remaining">
+        <span>المبلغ المتبقي عند التوصيل</span>
+        <span id="cartRemaining">0 ج.م</span>
+      </div>
+      <a href="checkout.html" class="btn btn-solid btn-lg">إتمام الطلب</a>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script>
+    function toggleInstaPay() {
+      const val = document.getElementById('paymentMethod').value;
+      const box = document.getElementById('instapayBox');
+      if (val === 'instapay') {
+        box.style.display = 'block';
+        box.style.animation = 'fadeInUp 0.4s ease';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    function buildWhatsAppMessage(order, name, phone, address) {
+      let itemsText = order.items.map((i, idx) =>
+        `${idx + 1}. ${i.title} - ${i.weight >= 1000 ? (i.weight/1000) + ' كيلو' : i.weight + ' جرام'} x${i.quantity} = ${ProductManager.formatPrice(i.totalPrice)} ج.م`
+      ).join('%0A');
+
+      let msg = `🛒 *طلب جديد - عطارة الشهداء*%0A%0A`;
+      msg += `👤 *العميل:* ${name}%0A`;
+      msg += `📞 *الهاتف:* ${phone}%0A`;
+      msg += `📍 *العنوان:* ${address}%0A%0A`;
+      msg += `📦 *المنتجات:*%0A${itemsText}%0A%0A`;
+      msg += `💰 *المجموع الكلي:* ${ProductManager.formatPrice(order.subtotal)} ج.م%0A`;
+      msg += `📌 *العربون 20%:* ${ProductManager.formatPrice(order.deposit)} ج.م%0A`;
+      msg += `💵 *المتبقي عند التوصيل:* ${ProductManager.formatPrice(order.remaining)} ج.م%0A`;
+      msg += `💳 *طريقة الدفع:* ${order.paymentMethod}%0A`;
+      if (order.customer.notes) msg += `%0A📝 *ملاحظات:* ${order.customer.notes}`;
+      return msg;
+    }
+
+    function sendWhatsApp(order, name, phone, address) {
+      const msg = buildWhatsAppMessage(order, name, phone, address);
+      window.open(`https://wa.me/201551096854?text=${msg}`, '_blank');
+    }
+
+    function renderCheckout() {
+      const items = CartManager.getItemsWithDetails();
+      const container = document.getElementById('checkoutContent');
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🛒</div>
+            <h3>سلتك فاضية</h3>
+            <p>أضف منتجات للسلة أولاً قبل إتمام الطلب</p>
+            <a href="index.html" class="btn btn-solid">تصفح المنتجات</a>
+          </div>`;
+        return;
+      }
+
+      const subtotal = CartManager.getSubtotal();
+      const deposit = CartManager.getDeposit();
+      const remaining = CartManager.getRemaining();
+
+      container.innerHTML = `
+        <div class="checkout-grid">
+          <div class="checkout-form">
+            <h2>📍 بيانات العميل</h2>
+
+            <div class="form-group">
+              <label>الاسم الكامل *</label>
+              <input type="text" id="customerName" placeholder="أدخل اسمك الكامل" required>
+            </div>
+
+            <div class="form-group">
+              <label>رقم الهاتف *</label>
+              <input type="tel" id="customerPhone" placeholder="01xxxxxxxxx" required>
+            </div>
+
+            <div class="form-group">
+              <label>رقم الهاتف (البديل)</label>
+              <input type="tel" id="customerPhone2" placeholder="01xxxxxxxxx (اختياري)">
+            </div>
+
+            <div class="form-group">
+              <label>العنوان *</label>
+              <textarea id="customerAddress" placeholder="العنوان بالتفصيل: الشارع، الحي، المدينة..." rows="3" required></textarea>
+            </div>
+
+            <button class="btn btn-accent location-btn" onclick="detectLocation()" id="locationBtn">
+              📍 كشف موقعي تلقائياً
+            </button>
+
+            <div id="locationResult" style="margin-top:10px;display:none">
+              <div style="padding:12px;background:var(--success-light);border-radius:var(--radius-sm);font-size:0.9rem">
+                ✅ تم تحديد موقعك بنجاح
+                <div id="detectedAddress" style="margin-top:5px;font-weight:600;color:var(--gray-800)"></div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top:20px">
+              <label>ملاحظات إضافية</label>
+              <textarea id="orderNotes" placeholder="أي ملاحظات خاصة بالطلب..." rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>طريقة الدفع *</label>
+              <select id="paymentMethod" onchange="toggleInstaPay()">
+                <option value="cod">الدفع عند الاستلام</option>
+                <option value="instapay">دفع العربون الآن عبر InstaPay</option>
+              </select>
+            </div>
+
+            <div id="instapayBox" style="display:none;margin-top:15px;padding:20px;background:linear-gradient(135deg,var(--primary-50),#fff);border:2px solid var(--primary-100);border-radius:var(--radius-md)">
+              <h4 style="color:var(--primary);margin-bottom:10px;font-size:1rem">💳 الدفع عبر InstaPay</h4>
+              <p style="font-size:0.88rem;color:var(--gray-600);margin-bottom:12px">ارسل مبلغ العربون على رقم InstaPay:</p>
+              <div style="background:var(--white);border:2px dashed var(--primary);border-radius:var(--radius-sm);padding:14px;text-align:center;margin-bottom:12px">
+                <div style="font-size:0.8rem;color:var(--gray-500);margin-bottom:4px">رقم InstaPay</div>
+                <div style="font-size:1.4rem;font-weight:900;color:var(--primary);direction:ltr;letter-spacing:1px">01551096854</div>
+              </div>
+              <div style="background:var(--warning-light);padding:10px;border-radius:var(--radius-sm);font-size:0.85rem;color:var(--warning);font-weight:600">
+                📌 المبلغ المطلوب: <strong>${ProductManager.formatPrice(deposit)} ج.م</strong>
+              </div>
+              <p style="font-size:0.8rem;color:var(--gray-500);margin-top:10px">بعد التحويل، ضع رقم العملية (Reference) في المربع:</p>
+              <input type="text" id="instapayRef" placeholder="رقم عملية التحويل (Reference)" style="width:100%;padding:10px 14px;border:2px solid var(--gray-200);border-radius:var(--radius-sm);font-size:0.9rem;margin-top:6px">
+            </div>
+
+            <div style="margin-top:25px;padding:18px;background:var(--primary-50);border-radius:var(--radius-md);border:2px solid var(--primary-100)">
+              <h4 style="color:var(--primary);margin-bottom:10px;font-size:1rem">📌 سياسة الدفع</h4>
+              <ul style="font-size:0.88rem;color:var(--gray-600);line-height:2">
+                <li>• يُشترط دفع <strong>عربون 20%</strong> عند إتمام الطلب</li>
+                <li>• المبلغ المتبقي يُدفع عند الاستلام</li>
+                <li>• يمكنك دفع العربون عبر <strong>InstaPay</strong> على الرقم: 01551096854</li>
+                <li>• التوصيل خلال 24-48 ساعة</li>
+              </ul>
+            </div>
+
+            <button class="btn btn-solid btn-lg" onclick="submitOrder()" style="width:100%;justify-content:center;margin-top:25px" id="submitBtn">
+              ✅ تأكيد الطلب
+            </button>
+          </div>
+
+          <div class="checkout-summary">
+            <h3>📋 ملخص الطلب</h3>
+            ${items.map(item => `
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray-100)">
+                <img src="${item.product.image}" style="width:50px;height:50px;border-radius:8px;object-fit:cover" onerror="this.style.background='var(--primary-50)';this.alt='🌿'">
+                <div style="flex:1">
+                  <div style="font-weight:700;font-size:0.9rem">${item.product.title}</div>
+                  <div style="font-size:0.8rem;color:var(--gray-400)">${item.weightGrams >= 1000 ? (item.weightGrams/1000) + ' كيلو' : item.weightGrams + ' جرام'} × ${item.quantity}</div>
+                </div>
+                <div style="font-weight:700;color:var(--primary)">${ProductManager.formatPrice(item.totalPrice)} ج.م</div>
+              </div>
+            `).join('')}
+
+            <div style="margin-top:20px">
+              <div class="summary-row">
+                <span>المجموع الفرعي</span>
+                <span>${ProductManager.formatPrice(subtotal)} ج.م</span>
+              </div>
+              <div class="summary-row deposit">
+                <span>📌 عربون 20% (إلزامي)</span>
+                <span>${ProductManager.formatPrice(deposit)} ج.م</span>
+              </div>
+              <div class="summary-row remaining">
+                <span>المبلغ المتبقي</span>
+                <span>${ProductManager.formatPrice(remaining)} ج.م</span>
+              </div>
+              <div class="summary-row total">
+                <span>المجموع الكلي</span>
+                <span>${ProductManager.formatPrice(subtotal)} ج.م</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function detectLocation() {
+      const btn = document.getElementById('locationBtn');
+      const result = document.getElementById('locationResult');
+      const origText = btn.innerHTML;
+
+      if (!navigator.geolocation) {
+        showToast('متصفحك لا يدعم خدمة تحديد الموقع', 'error');
+        return;
+      }
+
+      if (window.location.protocol === 'file:') {
+        showToast('تحديد الموقع لا يعمل على ملفات محلية. استخدم خادم محلي أو HTTPS', 'error');
+        return;
+      }
+
+      btn.innerHTML = '<span class="spinner"></span> جارٍ تحديد الموقع...';
+      btn.disabled = true;
+
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const { latitude, longitude } = position.coords;
+
+          try {
+            const response = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=ar&zoom=18`,
+              {
+                headers: {
+                  'Accept': 'application/json'
+                }
+              }
+            );
+
+            if (!response.ok) throw new Error('API error');
+
+            const data = await response.json();
+
+            let address = '';
+            if (data && data.display_name) {
+              address = data.display_name;
+            } else if (data && data.address) {
+              const a = data.address;
+              const parts = [a.road, a.neighbourhood, a.suburb, a.city || a.town || a.village, a.state, a.country].filter(Boolean);
+              address = parts.join(', ');
+            }
+
+            if (!address) {
+              address = `خط العرض: ${latitude.toFixed(6)}, خط الطول: ${longitude.toFixed(6)}`;
+            }
+
+            document.getElementById('customerAddress').value = address;
+            document.getElementById('detectedAddress').textContent = address;
+            result.style.display = 'block';
+            btn.innerHTML = '✅ تم تحديد الموقع';
+            btn.style.background = 'var(--success)';
+            btn.style.borderColor = 'var(--success)';
+            showToast('تم تحديد موقعك بنجاح!', 'success');
+          } catch (e) {
+            const fallback = `القاهرة، مصر (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`;
+            document.getElementById('customerAddress').value = fallback;
+            result.style.display = 'block';
+            document.getElementById('detectedAddress').textContent = fallback;
+            btn.innerHTML = '✅ تم تحديد الموقع';
+            btn.style.background = 'var(--success)';
+            showToast('تم تحديد الإحداثيات بنجاح', 'success');
+          }
+        },
+        (error) => {
+          let msg = '';
+          if (error.code === 1) msg = 'رفضت الإذن بالوصول للموقع. برجاء تفعيل إذن الموقع من إعدادات المتصفح';
+          else if (error.code === 2) msg = 'لا يمكن تحديد الموقع. برجاء التأكد من تفعيل خدمة الموقع';
+          else if (error.code === 3) msg = 'انتهت مهلة تحديد الموقع. برجاء المحاولة مرة تانية';
+          else msg = 'حدث خطأ غير متوقع في تحديد الموقع';
+
+          showToast(msg, 'error');
+          btn.innerHTML = origText;
+          btn.disabled = false;
+        },
+        { enableHighAccuracy: false, timeout: 20000, maximumAge: 300000 }
+      );
+    }
+
+    function submitOrder() {
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const address = document.getElementById('customerAddress').value.trim();
+      const phone2 = document.getElementById('customerPhone2').value.trim();
+      const notes = document.getElementById('orderNotes').value.trim();
+      const paymentMethod = document.getElementById('paymentMethod').value;
+
+      if (!name) { showToast('من فضلك أدخل اسمك الكامل', 'error'); return; }
+      if (!phone) { showToast('من فضلك أدخل رقم الهاتف', 'error'); return; }
+      if (!address) { showToast('من فضلك أدخل عنوانك', 'error'); return; }
+
+      if (paymentMethod === 'instapay') {
+        const ref = document.getElementById('instapayRef').value.trim();
+        if (!ref) {
+          showToast('من فضلك أدخل رقم عملية التحويل (Reference)', 'error');
+          return;
+        }
+      }
+
+      const items = CartManager.getItemsWithDetails();
+      const subtotal = CartManager.getSubtotal();
+      const deposit = CartManager.getDeposit();
+
+      const order = {
+        customer: { name, phone, phone2, address, notes },
+        items: items.map(i => ({
+          title: i.product.title,
+          weight: i.weightGrams,
+          quantity: i.quantity,
+          unitPrice: i.unitPrice,
+          totalPrice: i.totalPrice
+        })),
+        subtotal,
+        deposit,
+        remaining: subtotal - deposit,
+        paymentMethod: paymentMethod === 'instapay' ? 'دفع العربون عبر InstaPay' : 'الدفع عند الاستلام',
+        status: 'جديد'
+      };
+
+      OrderManager.add(order);
+      CartManager.clear();
+      updateCartBadge();
+
+      const btn = document.getElementById('submitBtn');
+      btn.innerHTML = '✅ تم تأكيد الطلب بنجاح!';
+      btn.style.background = 'var(--success)';
+      btn.disabled = true;
+
+      showToast('تم تأكيد طلبك بنجاح!', 'success');
+
+      setTimeout(() => {
+        document.getElementById('checkoutContent').innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🎉</div>
+            <h3>تم تأكيد طلبك بنجاح!</h3>
+            <p>رقم الطلب: #${order.id} | سنتواصل معك على ${phone}</p>
+            ${paymentMethod === 'instapay'
+              ? '<p style="font-weight:700;color:var(--success);margin:10px 0">✅ تم تسجيل دفع العربون عبر InstaPay</p>'
+              : `<p style="font-weight:700;color:var(--warning);margin:10px 0">📌 لا تنسى دفع العربون ${ProductManager.formatPrice(deposit)} ج.م عبر InstaPay على الرقم 01551096854</p>`}
+            <div style="display:flex;gap:12px;justify-content:center;margin-top:25px;flex-wrap:wrap">
+              <button class="btn btn-success btn-lg" id="whatsappBtn">
+                📱 إرسال الطلب على الواتساب
+              </button>
+              <a href="index.html" class="btn btn-solid">العودة للرئيسية</a>
+            </div>
+          </div>`;
+
+        document.getElementById('whatsappBtn').addEventListener('click', () => {
+          sendWhatsApp(order, name, phone, address);
+        });
+      }, 1500);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initMobileNav();
+      updateCartBadge();
+      renderCheckout();
+    });
+  </script>
+</body>
+</html>
